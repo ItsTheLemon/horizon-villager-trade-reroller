@@ -1,0 +1,104 @@
+# The id is `villager`, not `villager-reroll`: ids cannot hold a hyphen, and a mod may only write config
+# files that start with its id. This one owns the Java mod's `villager-reroll.json`.
+id = "villager"
+name = "Villager Trade Reroller"
+version = "4.1.3"
+authors = ["Joplayz (original)", "ItsTheLemon (Horizon port)"]
+license = "MIT"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+namespaces = ["villager-reroll", "villager_yacl"]
+description = "Rerolls a villager's trades by itself until the trade you want comes up. Unofficial Horizon port of Villager Trade Reroller by Joplayz, https://github.com/Joplayz/villager-reroll."
+credits = "Original mod: Villager Trade Reroller by Joplayz, https://modrinth.com/mod/villager-trade-reroller"
+homepage = "https://github.com/ItsTheLemon/horizon-villager-trade-reroller"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The Minecraft, MultiPlayerGameMode and level calls the Java classes make.
+[[native.module]]
+id = "access"
+file = "crates/horizon-client/src/game/modding/native_client_session.rs"
+name = "villager_access"
+source = "src/native/access.rs"
+
+# ClientTickEvents.END_CLIENT_TICK: the key clicks and the reroll state machine need the game itself.
+[[native.mixin]]
+id = "end_client_tick"
+target = "horizon_client::game::client_tick_steps::Game<'_>::client_tick_steps"
+kind = "BEFORE_CALL"
+selector = "self.native_client_tick_post"
+ordinal = 0
+require = 1
+helper = "src/mixin/end_client_tick.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# Screen.isPauseScreen: a mod screen does not pause a single-player game by itself.
+[[native.mixin]]
+id = "pauses_game"
+target = "horizon_client::game::pointer_capture::Game<'_>::pauses_game"
+kind = "RETURN"
+helper = "src/mixin/pauses_game.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }, { name = "value", ty = "bool", value = "$value" }]
+
+# MerchantOffersPacketMixin.
+[[native.mixin]]
+id = "merchant_offers"
+target = "horizon_client::game::remote::menus::Game<'_>::remote_merchant_offers_body"
+kind = "HEAD"
+helper = "src/mixin/merchant_offers.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "p", ty = "&play::MerchantOffers", value = "&p" }]
+
+# UseEntityCallback, on a server and in a local world.
+[[native.mixin]]
+id = "use_entity_remote"
+target = "horizon_client::game::remote::interaction_prediction::Game<'_>::remote_use_entity"
+kind = "HEAD"
+helper = "src/mixin/use_entity_remote.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "use_entity_local"
+target = "horizon_client::game::item_actions::Game<'_>::interact_entity"
+kind = "HEAD"
+helper = "src/mixin/use_entity_local.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "target", ty = "&Option<InteractTarget>", value = "&target" }]
+
+# UseBlockCallback, on a server and in a local world.
+[[native.mixin]]
+id = "use_block_remote"
+target = "horizon_client::game::remote::interaction_prediction::Game<'_>::remote_use_item_on"
+kind = "HEAD"
+helper = "src/mixin/use_block_remote.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "hand", ty = "Hand", value = "hand" }]
+
+[[native.mixin]]
+id = "use_block_local"
+target = "horizon_client::game::use_hand::Game<'_>::use_hand"
+kind = "HEAD"
+helper = "src/mixin/use_block_local.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "block_hit", ty = "Option<&Hit>", value = "block_hit" }]
+
+# `ModMenuIntegration`: the mod's Config button in Options > Mods opens its screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
