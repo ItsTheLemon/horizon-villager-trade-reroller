@@ -2,7 +2,7 @@
 # files that start with its id. This one owns the Java mod's `villager-reroll.json`.
 id = "villager"
 name = "Villager Trade Reroller"
-version = "4.1.3"
+version = "4.1.3-h1"
 authors = ["Joplayz (original)", "ItsTheLemon (Horizon port)"]
 license = "MIT"
 api = "0.2"
