@@ -14,6 +14,7 @@ A port of the Fabric mod [Villager Trade Reroller](https://modrinth.com/mod/vill
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [4.1.3-h2](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/tag/v4.1.3-h2) | [villager-4.1.3-h2.hmod](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/download/v4.1.3-h2/villager-4.1.3-h2.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [4.1.3-h1](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/tag/v4.1.3-h1) | [villager-4.1.3-h1.hmod](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/download/v4.1.3-h1/villager-4.1.3-h1.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [4.1.3-26.3-h1](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/tag/v4.1.3-26.3-h1) | [villager-4.1.3-26.3-h1.hmod](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/download/v4.1.3-26.3-h1/villager-4.1.3-26.3-h1.hmod) |
 
