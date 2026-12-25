@@ -13,11 +13,10 @@
 //! mod may only write config files that start with its id, and ids cannot hold a hyphen.
 
 pub mod access;
-mod catalog_data;
 pub mod config;
 mod controller;
 mod hud;
-mod names;
+pub mod names;
 mod screens;
 mod setup;
 mod trade;

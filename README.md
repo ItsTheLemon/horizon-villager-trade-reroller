@@ -8,14 +8,14 @@ A port of the Fabric mod [Villager Trade Reroller](https://modrinth.com/mod/vill
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The main screen next to a librarian](screenshots/screen.jpg)
+![Pick a villager and a trade. The mod breaks and places the workstation until the trade shows up](screenshots/reroll.gif)
 
 ## Download
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
-| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [4.1.3](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/tag/v4.1.3) | [villager-4.1.3.hmod](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/download/v4.1.3/villager-4.1.3.hmod) |
-| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [4.1.3-26.3](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/tag/v4.1.3-26.3) | [villager-4.1.3-26.3.hmod](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/download/v4.1.3-26.3/villager-4.1.3-26.3.hmod) |
+| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [4.1.3-h1](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/tag/v4.1.3-h1) | [villager-4.1.3-h1.hmod](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/download/v4.1.3-h1/villager-4.1.3-h1.hmod) |
+| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [4.1.3-26.3-h1](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/tag/v4.1.3-26.3-h1) | [villager-4.1.3-26.3-h1.hmod](https://github.com/ItsTheLemon/horizon-villager-trade-reroller/releases/download/v4.1.3-26.3-h1/villager-4.1.3-26.3-h1.hmod) |
 
 Pick the file for the Horizon build you play on. Each file works only on the build it names.
 
@@ -46,9 +46,20 @@ This mod does that loop for you. You pick a villager and its workstation, say wh
 1. Check that the server you play on allows this. Find an adult villager you have never traded with, and place a workstation next to it.
 2. Put a matching tool in your hotbar, for example an axe for a lectern. Stand close enough to pick up the workstation when it drops.
 3. Aim at the villager and press **L**. Choose the workstation and click **Use this pair**.
-4. In the screen that opens, click **+ Book search** or **+ Item trade**, pick a trade and set the highest price.
-5. Click **Resume / Retry**, or close the screen and press **J**. Press **J** again to pause, or **K** to stop at once.
-6. When a trade is found, buy it once. That locks the villager's trades so they stay.
+4. In Horizon, **L** also opens the Advancements screen. If that opens instead, change one of the two keys under **Options > Controls > Key Binds**.
+5. In the screen that opens, click **+ Book search** or **+ Item trade**, pick a trade and set the highest price.
+6. Click **Resume / Retry**, or close the screen and press **J**. Press **J** again to pause, or **K** to stop at once.
+7. When a trade is found, buy it once. That locks the villager's trades so they stay.
+
+## Screenshots
+
+Taken in game with this port, on Minecraft 26.4.1.
+
+![Rerolling a librarian, with the attempts counted](screenshots/working.jpg)
+*Rerolling a librarian, with the attempts counted*
+
+![The main screen next to a librarian](screenshots/screen.jpg)
+*The main screen next to a librarian*
 
 ## Keys
 

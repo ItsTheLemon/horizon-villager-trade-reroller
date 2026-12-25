@@ -180,7 +180,7 @@ pub fn resolve(host: &dyn ClientHost, input: &str, ids: &[String], enchantment: 
     }
 }
 
-/// `TradeCatalog.Entry` from `assets/villager-reroll/novice-trades.json`.
+/// `TradeCatalog.Entry`. The original ships these as `novice-trades.json`; here they come from the game's data.
 #[derive(Clone)]
 pub struct Entry {
     pub item: String,
@@ -220,23 +220,22 @@ impl Entry {
     }
 }
 
-use crate::catalog_data::CATALOG;
+thread_local! {
+    /// The level 1 trades of each profession, as the game loaded them from its own data files.
+    static CATALOG: std::cell::RefCell<Vec<(&'static str, Vec<Entry>)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Reads the trades of every workstation's profession from the game, once.
+pub fn load_catalog(trades: impl Fn(&str) -> Vec<Entry>) {
+    CATALOG.with_borrow_mut(|c| {
+        if c.is_empty() {
+            *c = WORKSTATIONS.iter().map(|w| (w.profession, trades(w.profession))).collect();
+        }
+    });
+}
 
 pub fn catalog(profession: &str) -> Vec<Entry> {
-    let Ok(serde_json::Value::Array(all)) = serde_json::from_str(CATALOG) else { return Vec::new() };
-    let text = |v: &serde_json::Value, k: &str| v.get(k).and_then(|v| v.as_str()).unwrap_or("").to_owned();
-    let int = |v: &serde_json::Value, k: &str| v.get(k).and_then(|v| v.as_i64()).unwrap_or(0) as i32;
-    all.iter()
-        .filter(|v| text(v, "profession") == profession)
-        .map(|v| Entry {
-            item: text(v, "item"),
-            payment: text(v, "payment"),
-            cost: int(v, "cost"),
-            quantity: int(v, "quantity"),
-            second: text(v, "second"),
-            second_cost: int(v, "secondCost"),
-        })
-        .collect()
+    CATALOG.with_borrow(|c| c.iter().find(|(p, _)| *p == profession).map(|(_, e)| e.clone()).unwrap_or_default())
 }
 
 pub const VANILLA_ENCHANTMENTS: [&str; 43] = [

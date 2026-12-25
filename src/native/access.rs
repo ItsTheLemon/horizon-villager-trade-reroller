@@ -23,6 +23,41 @@ fn plain(id: String) -> String {
     id.strip_prefix("minecraft:").map(str::to_owned).unwrap_or(id)
 }
 
+/// The level 1 trades of a profession, from the `trade_set` and `villager_trade` files the game loaded.
+/// Trades with an item modifier and no fixed price (enchanted books) are left out: book search covers them.
+pub fn novice_trades(game: &Game<'_>, profession: &str) -> Vec<mod_villager::names::Entry> {
+    let data = &game.stations().trades;
+    let text = |v: &serde_json::Value, k: &str| v.get(k).and_then(|v| v.as_str()).unwrap_or_default().to_owned();
+    let count = |v: &serde_json::Value| v.get("count").map_or(Some(1), |c| c.as_i64()).unwrap_or(0) as i32;
+    let set = ["", "minecraft:"].iter().map(|n| data.set_for(&format!("{n}{profession}"), 1)).find(|s| !s.is_empty());
+    let Some(trades) = set.and_then(|s| data.sets.get(&s)?.get("trades").cloned()) else { return Vec::new() };
+    let mut ids: Vec<String> = match &trades {
+        serde_json::Value::String(s) => match s.strip_prefix('#') {
+            Some(tag) => data.tags.get(tag).cloned().unwrap_or_default(),
+            None => vec![s.clone()],
+        },
+        serde_json::Value::Array(a) => a.iter().filter_map(|v| v.as_str().map(str::to_owned)).collect(),
+        _ => Vec::new(),
+    };
+    ids.sort();
+    ids.iter()
+        .filter_map(|id| {
+            let trade = data.trades.get(id)?;
+            let (gives, wants) = (trade.get("gives")?, trade.get("wants")?);
+            let cost = count(wants);
+            let second = trade.get("additional_wants");
+            (cost > 0).then(|| mod_villager::names::Entry {
+                item: text(gives, "id"),
+                payment: text(wants, "id"),
+                cost,
+                quantity: count(gives),
+                second: second.map(|s| text(s, "id")).unwrap_or_default(),
+                second_cost: second.map_or(0, count),
+            })
+        })
+        .collect()
+}
+
 /// The game, as the mod sees it.
 pub struct GameAccess<'a, 'g>(pub &'a mut Game<'g>);
 
